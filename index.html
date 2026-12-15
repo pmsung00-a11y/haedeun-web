@@ -1572,6 +1572,370 @@ let weeklyIssues = [
       }, 300);
     }
   </script>
+&lt;!-- ★ 여기서부터 맨 아래까지 전체 선택(Ctrl+A) → 복사(Ctrl+C)해서 index.html의 &lt;/body&gt; 바로 위에 붙여넣으세요 ★ --&gt;
+
+&lt;style&gt;
+
+  .listings-section { padding: 80px 20px; background: #f4f7fb; }
+
+  .listings-container { max-width: 1180px; margin: 0 auto; }
+
+  .listings-header { text-align: center; margin-bottom: 32px; }
+
+  .listings-badge { display: inline-block; background: rgba(29, 99, 220, 0.12); color: #1d63dc; padding: 5px 14px; border-radius: 50px; font-size: 0.82rem; font-weight: 700; margin-bottom: 10px; }
+
+  .listings-header h2 { font-size: 1.9rem; font-weight: 900; color: #0b192e; margin-bottom: 8px; }
+
+  .listings-header p { color: #64748b; font-size: 0.96rem; }
+
+  .listings-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
+
+  .listing-filter-btn { border: 1px solid #cbd5e1; background: #fff; color: #1e293b; padding: 7px 15px; border-radius: 50px; font-size: 0.86rem; font-weight: 600; cursor: pointer; transition: 0.2s; font-family: inherit; }
+
+  .listing-filter-btn:hover { border-color: #1d63dc; color: #1d63dc; }
+
+  .listing-filter-btn.active { background: #0b192e; color: #fff; border-color: #0b192e; }
+
+  .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; margin-top: 24px; }
+
+  .listing-card { background: #fff; border-radius: 12px; padding: 22px; border: 1px solid #e2e8f0; box-shadow: 0 4px 14px rgba(11, 25, 46, 0.05); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform 0.2s, box-shadow 0.2s; }
+
+  .listing-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(11, 25, 46, 0.1); }
+
+  .listing-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+
+  .tag-type { background: #0b192e; color: #fff; font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 4px; }
+
+  .tag-deal { background: rgba(29, 99, 220, 0.12); color: #1d63dc; font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 4px; }
+
+  .tag-loc { background: #f1f5f9; color: #475569; font-size: 0.76rem; font-weight: 600; padding: 3px 10px; border-radius: 4px; }
+
+  .listing-title { font-size: 1.08rem; font-weight: 800; color: #0b192e; line-height: 1.4; margin-bottom: 6px; }
+
+  .listing-spec { font-size: 0.94rem; font-weight: 700; color: #1d63dc; margin-bottom: 8px; }
+
+  .listing-desc { font-size: 0.88rem; color: #64748b; line-height: 1.55; }
+
+  .listing-actions { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
+
+  .listing-btn-yt { flex: 1; text-align: center; background: #0b192e; color: #fff; font-size: 0.84rem; font-weight: 700; padding: 9px 12px; border-radius: 6px; }
+
+  .listing-btn-kakao { flex: 1; text-align: center; background: #fee500; color: #191919; font-size: 0.84rem; font-weight: 700; padding: 9px 12px; border-radius: 6px; }
+
+  .listings-empty { grid-column: 1 / -1; text-align: center; padding: 40px 20px; background: #fff; border-radius: 12px; border: 1px dashed #cbd5e1; color: #64748b; font-size: 0.95rem; }
+
+&lt;/style&gt;
+
+
+
+&lt;section id=&quot;listings&quot; class=&quot;listings-section&quot;&gt;
+
+  &lt;div class=&quot;listings-container&quot;&gt;
+
+    &lt;div class=&quot;listings-header&quot;&gt;
+
+      &lt;span class=&quot;listings-badge&quot;&gt;LIVE PROPERTY LIST&lt;/span&gt;
+
+      &lt;h2&gt;해든 추천 매물 안내&lt;/h2&gt;
+
+      &lt;p&gt;권리분석과 현장 확인을 마친 대구·경북 주요 매물입니다.&lt;/p&gt;
+
+    &lt;/div&gt;
+
+
+
+    <div class="listings-filters" id="listingTypeFilters">
+
+      <button type="button" class="listing-filter-btn active" data-type="전체">전체</button>
+
+      <button type="button" class="listing-filter-btn" data-type="아파트">아파트</button>
+
+      <button type="button" class="listing-filter-btn" data-type="오피스텔">오피스텔</button>
+
+      <button type="button" class="listing-filter-btn" data-type="공장">공장</button>
+
+      <button type="button" class="listing-filter-btn" data-type="상가">상가</button>
+
+      <button type="button" class="listing-filter-btn" data-type="상가주택">상가주택</button>
+
+      <button type="button" class="listing-filter-btn" data-type="토지·기타">토지·기타</button>
+
+    </div>
+
+
+
+    <div class="listings-filters" id="listingDealFilters">
+
+      <button type="button" class="listing-filter-btn active" data-deal="전체">거래 전체</button>
+
+      <button type="button" class="listing-filter-btn" data-deal="매매">매매</button>
+
+      <button type="button" class="listing-filter-btn" data-deal="전세">전세</button>
+
+      <button type="button" class="listing-filter-btn" data-deal="월세">월세</button>
+
+      <button type="button" class="listing-filter-btn" data-deal="경매">경매</button>
+
+    </div>
+
+
+
+    <div id="listingsGrid" class="listings-grid">
+
+      <div class="listings-empty">매물 목록을 불러오는 중입니다...</div>
+
+    </div>
+
+  &lt;/div&gt;
+
+&lt;/section&gt;
+
+
+
+&lt;script&gt;
+
+  (function () {
+
+    const SHEET_ID = &#39;1ORuvJMZtMOo4iPG1HGU4YdPPYLW4jBJvVUgEyGDg9n4&#39;;
+
+    const SHEET_NAME = &#39;발행대장&#39;;
+
+    const GVIZ_URL =
+
+      &#39;https://docs.google.com/spreadsheets/d/&#39; +
+
+      SHEET_ID +
+
+      &#39;/gviz/tq?tqx=out:json&amp;sheet=&#39; +
+
+      encodeURIComponent(SHEET_NAME) +
+
+      &#39;&amp;range=B5:M200&#39;;
+
+
+
+    let allListings = [];
+
+    let selectedType = &#39;전체&#39;;
+
+    let selectedDeal = &#39;전체&#39;;
+
+
+
+    function cellVal(row, idx) {
+
+      if (!row || !row.c || !row.c[idx] || row.c[idx].v === null || row.c[idx].v === undefined) return &#39;&#39;;
+
+      return String(row.c[idx].f || row.c[idx].v).trim();
+
+    }
+
+
+
+    function escapeHtml(str) {
+
+      return String(str)
+
+        .replace(/&amp;/g, &#39;&amp;amp;&#39;)
+
+        .replace(/&lt;/g, &#39;&amp;lt;&#39;)
+
+        .replace(/&gt;/g, &#39;&amp;gt;&#39;)
+
+        .replace(/&quot;/g, &#39;&amp;quot;&#39;);
+
+    }
+
+
+
+    function renderListings() {
+
+      const grid = document.getElementById(&#39;listingsGrid&#39;);
+
+      if (!grid) return;
+
+      const filtered = allListings.filter((item) =&gt; {
+
+        const typeOk = selectedType === &#39;전체&#39; || item.type === selectedType;
+
+        const dealOk = selectedDeal === &#39;전체&#39; || item.deal === selectedDeal;
+
+        return typeOk &amp;&amp; dealOk;
+
+      });
+
+      if (filtered.length === 0) {
+
+        grid.innerHTML = &#39;&lt;div class=&quot;listings-empty&quot;&gt;조건에 맞는 등록 매물이 아직 없습니다. 전화(010-2062-4600) 또는 오픈카톡으로 문의해 주세요.&lt;/div&gt;&#39;;
+
+        return;
+
+      }
+
+      grid.innerHTML = filtered.map((item) =&gt; {
+
+        const ytBtn = item.youtubeUrl
+
+          ? &#39;&lt;a class=&quot;listing-btn-yt&quot; href=&quot;&#39; + escapeHtml(item.youtubeUrl) + &#39;&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;쇼츠 영상 보기&lt;/a&gt;&#39;
+
+          : &#39;&#39;;
+
+        return (
+
+          &#39;&lt;article class=&quot;listing-card&quot;&gt;&#39; +
+
+            &#39;&lt;div&gt;&#39; +
+
+              &#39;&lt;div class=&quot;listing-tags&quot;&gt;&#39; +
+
+                &#39;&lt;span class=&quot;tag-type&quot;&gt;&#39; + escapeHtml(item.type || &#39;매물&#39;) + &#39;&lt;/span&gt;&#39; +
+
+                &#39;&lt;span class=&quot;tag-deal&quot;&gt;&#39; + escapeHtml(item.deal || &#39;상담&#39;) + &#39;&lt;/span&gt;&#39; +
+
+                (item.location ? &#39;&lt;span class=&quot;tag-loc&quot;&gt;&#39; + escapeHtml(item.location) + &#39;&lt;/span&gt;&#39; : &#39;&#39;) +
+
+              &#39;&lt;/div&gt;&#39; +
+
+              &#39;&lt;h3 class=&quot;listing-title&quot;&gt;&#39; + escapeHtml(item.title || &#39;해든 추천 매물&#39;) + &#39;&lt;/h3&gt;&#39; +
+
+              (item.spec ? &#39;&lt;div class=&quot;listing-spec&quot;&gt;&#39; + escapeHtml(item.spec) + &#39;&lt;/div&gt;&#39; : &#39;&#39;) +
+
+              (item.desc ? &#39;&lt;p class=&quot;listing-desc&quot;&gt;&#39; + escapeHtml(item.desc) + &#39;&lt;/p&gt;&#39; : &#39;&#39;) +
+
+            &#39;&lt;/div&gt;&#39; +
+
+            &#39;&lt;div class=&quot;listing-actions&quot;&gt;&#39; +
+
+              ytBtn +
+
+              &#39;&lt;a class=&quot;listing-btn-kakao&quot; href=&quot;https://open.kakao.com/o/sWvsGSXi&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;카톡 문의&lt;/a&gt;&#39; +
+
+            &#39;&lt;/div&gt;&#39; +
+
+          &#39;&lt;/article&gt;&#39;
+
+        );
+
+      }).join(&#39;&#39;);
+
+    }
+
+
+
+    async function loadListingsFromSheet() {
+
+      const grid = document.getElementById(&#39;listingsGrid&#39;);
+
+      try {
+
+        const res = await fetch(GVIZ_URL + &#39;&amp;_=&#39; + Date.now());
+
+        const text = await res.text();
+
+        const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);?/);
+
+        if (!match) throw new Error(&#39;응답 형식 오류&#39;);
+
+        const json = JSON.parse(match[1]);
+
+        const rows = (json.table &amp;&amp; json.table.rows) || [];
+
+        allListings = rows
+
+          .map((row) =&gt; ({
+
+            date: cellVal(row, 0),
+
+            category: cellVal(row, 1),
+
+            type: cellVal(row, 2),
+
+            deal: cellVal(row, 3),
+
+            location: cellVal(row, 4),
+
+            spec: cellVal(row, 5),
+
+            title: cellVal(row, 6),
+
+            desc: cellVal(row, 7),
+
+            youtubeUrl: cellVal(row, 10),
+
+            status: cellVal(row, 11)
+
+          }))
+
+          .filter((item) =&gt; item.category === &#39;매물&#39; &amp;&amp; item.status === &#39;완료&#39;)
+
+          .reverse();
+
+        renderListings();
+
+      } catch (err) {
+
+        if (grid) {
+
+          grid.innerHTML = &#39;&lt;div class=&quot;listings-empty&quot;&gt;매물 목록을 불러오지 못했습니다. 잠시 후 다시 확인하거나 카톡으로 문의해 주세요.&lt;/div&gt;&#39;;
+
+        }
+
+      }
+
+    }
+
+
+
+    document.querySelectorAll(&#39;#listingTypeFilters .listing-filter-btn&#39;).forEach((btn) =&gt; {
+
+      btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        document.querySelectorAll(&#39;#listingTypeFilters .listing-filter-btn&#39;).forEach((b) =&gt; b.classList.remove(&#39;active&#39;));
+
+        btn.classList.add(&#39;active&#39;);
+
+        selectedType = btn.dataset.type || &#39;전체&#39;;
+
+        renderListings();
+
+      });
+
+    });
+
+
+
+    document.querySelectorAll(&#39;#listingDealFilters .listing-filter-btn&#39;).forEach((btn) =&gt; {
+
+      btn.addEventListener(&#39;click&#39;, () =&gt; {
+
+        document.querySelectorAll(&#39;#listingDealFilters .listing-filter-btn&#39;).forEach((b) =&gt; b.classList.remove(&#39;active&#39;));
+
+        btn.classList.add(&#39;active&#39;);
+
+        selectedDeal = btn.dataset.deal || &#39;전체&#39;;
+
+        renderListings();
+
+      });
+
+    });
+
+
+
+    if (document.readyState === &#39;loading&#39;) {
+
+      document.addEventListener(&#39;DOMContentLoaded&#39;, loadListingsFromSheet);
+
+    } else {
+
+      loadListingsFromSheet();
+
+    }
+
+  })();
+
+&lt;/script&gt;
+
 
 </body>
 </html>
