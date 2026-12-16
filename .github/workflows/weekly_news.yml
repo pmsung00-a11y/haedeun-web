@@ -1,0 +1,41 @@
+name: Haedeun Weekly Real Estate Briefing
+
+on:
+  schedule:
+    # 한국시간(KST) 매주 토요일 오전 07:00 = UTC 매주 금요일 22:00
+    - cron: '0 22 * * 5'
+  workflow_dispatch: # 수동 즉시 실행 테스트용
+
+permissions:
+  contents: write
+
+jobs:
+  generate-weekly-slides:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies and Korean fonts
+        run: |
+          pip install requests feedparser beautifulsoup4 google-genai pillow
+          sudo apt-get update && sudo apt-get install -y fonts-nanum fonts-noto-cjk
+
+      - name: Run Weekly Slide Generator
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python scripts/generate_weekly_slides.py
+
+      - name: Commit and Push Weekly Slides
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add weekly_slides/
+          git commit -m "chore: update weekly real estate briefing slides" || exit 0
+          git push
