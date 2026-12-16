@@ -161,7 +161,7 @@ def generate_slide_content(articles, start_dt, end_dt, issue_label):
     if raw.startswith("```"):
         raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
     return json.loads(raw)
-raw = response.text.strip()
+    raw = response.text.strip()
     if raw.startswith("```"):
         raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
     return json.loads(raw)
