@@ -1,4 +1,3 @@
-HTML
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -18,7 +17,7 @@ HTML
         "@type": "RealEstateAgent",
         "name": "해든 공인중개사사무소",
         "description": "대구·경북 상가, 공장, 재개발·재건축, 경·공매 정밀 권리분석 및 건물·공장 맞춤형 화재보험·배상책임 안전 설계 컨설팅",
-        "url": "https://haedeun.netlify.app/",
+        "url": "https://haedeun114.co.kr/",
         "telephone": "+82-10-2062-4600",
         "faxNumber": "+82-508-918-4600",
         "email": "pmsung@naver.com",
@@ -199,7 +198,7 @@ HTML
     .section-title h2 { font-size: 2rem; font-weight: 900; color: var(--navy-deep); letter-spacing: -0.5px; }
     .section-title p { color: var(--text-gray); margin-top: 10px; font-size: 1rem; }
 
-    /* 실시간 추천 매물 섹션 */
+    /* 1. 실시간 추천 매물 섹션 */
     .listings-section { padding: 80px 20px; background: #fff; border-bottom: 1px solid #e2e8f0; }
     .listings-container { max-width: 1180px; margin: 0 auto; }
     .listings-header { text-align: center; margin-bottom: 32px; }
@@ -225,7 +224,7 @@ HTML
     .listing-btn-kakao { flex: 1; text-align: center; background: #fee500; color: #191919; font-size: 0.84rem; font-weight: 700; padding: 9px 12px; border-radius: 6px; }
     .listings-empty { grid-column: 1 / -1; text-align: center; padding: 40px 20px; background: #f8fafc; border-radius: 12px; border: 1px dashed #cbd5e1; color: #64748b; font-size: 0.95rem; }
 
-    /* 일일뉴스 브리핑 섹션 */
+    /* 2. 일일뉴스 브리핑 섹션 */
     .daily-section { padding: 80px 20px; background: #fff; border-bottom: 1px solid #e2e8f0; }
     .daily-container { max-width: 1180px; margin: 0 auto; }
     .daily-header { text-align: center; margin-bottom: 28px; }
@@ -242,28 +241,28 @@ HTML
     .daily-card p { font-size: 0.9rem; color: #475569; line-height: 1.65; margin: 0; }
     .daily-empty { grid-column: 1 / -1; text-align: center; padding: 36px 20px; color: #64748b; border: 1px dashed #cbd5e1; border-radius: 12px; }
 
-    /* 주간지 주차별 아카이브 슬라이드 뷰어 섹션 */
+    /* 3. 주간지 주차별 아카이브 슬라이드 뷰어 섹션 (16:9 와이드 & 블로그 이미지 다운로드 지원) */
     .weekly-sec { background: var(--bg-light); border-bottom: 1px solid #e2e8f0; }
     .viewer-wrapper {
-      max-width: 680px; margin: 0 auto; background: #fff; border-radius: 16px;
+      max-width: 860px; margin: 0 auto; background: #fff; border-radius: 16px;
       padding: 24px; box-shadow: 0 12px 35px rgba(11, 25, 46, 0.1); border: 1px solid #cbd5e1;
     }
     .viewer-header {
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
       margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0;
     }
-    .issue-select-wrap { display: flex; align-items: center; gap: 8px; }
+    .issue-select-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .issue-select-wrap label { font-size: 0.84rem; font-weight: 800; color: var(--navy-deep); white-space: nowrap; }
     .issue-select {
       padding: 7px 12px; border-radius: 8px; border: 2px solid var(--royal-blue);
       background: #eff6ff; color: var(--navy-deep); font-family: inherit;
-      font-size: 0.9rem; font-weight: 800; cursor: pointer; outline: none;
+      font-size: 0.9rem; font-weight: 800; cursor: pointer; outline: none; max-width: 100%;
     }
     .page-indicator { font-weight: 800; color: var(--royal-blue); font-size: 0.95rem; }
 
     .slide-stage {
       position: relative; width: 100%; background: #0f172a; border-radius: 10px;
-      overflow: hidden; min-height: 420px; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; min-height: 360px; display: flex; align-items: center; justify-content: center;
     }
     .slide-stage img { width: 100%; height: auto; display: block; object-fit: contain; }
     .slide-placeholder { color: #cbd5e1; text-align: center; padding: 60px 20px; font-size: 0.95rem; }
@@ -286,9 +285,17 @@ HTML
       background: #f8fafc; font-size: 0.8rem; font-weight: 700; cursor: pointer; color: var(--navy-deep);
     }
     .dot-btn.active { background: var(--royal-blue); color: #fff; border-color: var(--royal-blue); }
+    .viewer-action-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px;
+    }
+    .btn-download-slide {
+      background: var(--navy-deep); color: #fff; font-weight: 800;
+      border: none; padding: 13px; border-radius: 8px; font-size: 0.92rem; cursor: pointer; transition: 0.2s;
+    }
+    .btn-download-slide:hover { background: var(--royal-blue); }
     .btn-share {
-      width: 100%; margin-top: 16px; background: var(--kakao-yellow); color: var(--kakao-brown); font-weight: 800;
-      border: none; padding: 13px; border-radius: 8px; font-size: 0.95rem; cursor: pointer;
+      width: 100%; background: var(--kakao-yellow); color: var(--kakao-brown); font-weight: 800;
+      border: none; padding: 13px; border-radius: 8px; font-size: 0.92rem; cursor: pointer; transition: 0.2s;
     }
     .btn-share:hover { filter: brightness(0.96); }
 
@@ -626,7 +633,8 @@ HTML
       .circle-frame { width: 210px; height: 210px; }
       .hero h1 { font-size: 1.85rem; }
       .bento-grid { grid-template-columns: 1fr; }
-      .slide-stage { min-height: 280px; }
+      .slide-stage { min-height: 220px; }
+      .viewer-action-row { grid-template-columns: 1fr; }
       .mobile-bottom-bar { display: flex; }
       .ai-launcher { bottom: 64px; right: 14px; padding: 6px 14px 6px 8px; }
       .chat-window { bottom: 126px; right: 14px; height: 520px; }
@@ -716,7 +724,7 @@ HTML
       <div class="bento-item">
         <div class="bento-label">DAILY & WEEKLY BRIEFING</div>
         <div class="bento-value">일일·주간 브리핑 발행</div>
-        <div class="bento-sub">부동산·보험·건강·역사 핵심 소식 아카이브</div>
+        <div class="bento-sub">매주 토요일 오전 7시 주간 핵심 뉴스 슬라이드 업데이트</div>
       </div>
       <div class="bento-item">
         <div class="bento-label">INSTANT CONSULTATION</div>
@@ -784,7 +792,7 @@ HTML
       <div class="section-title">
         <span>WEEKLY REAL ESTATE BRIEFING ARCHIVE</span>
         <h2>매주 발행하는 대구·경북 부동산 주간 소식지</h2>
-        <p>상단 발행 호수를 선택하시면 최신 호수부터 지난 주차 소식지까지 모두 열람하실 수 있습니다.</p>
+        <p>매주 토요일 오전 7시, 한 주간의 핵심 부동산·경공매 이슈를 슬라이드로 발행합니다.</p>
       </div>
 
       <div class="viewer-wrapper">
@@ -813,7 +821,10 @@ HTML
           <div class="thumb-dots" id="dotContainer"></div>
         </div>
 
-        <button class="btn-share" onclick="copySiteLink()">🔗 카카오톡·문자로 주간 소식지 링크 복사해서 공유하기</button>
+        <div class="viewer-action-row">
+          <button type="button" class="btn-download-slide" onclick="downloadCurrentSlide()">📥 현재 슬라이드 이미지 저장 (블로그용)</button>
+          <button type="button" class="btn-share" onclick="copySiteLink()">🔗 카카오톡·문자로 주간지 링크 복사하기</button>
+        </div>
       </div>
     </div>
   </section>
@@ -1110,7 +1121,7 @@ HTML
     <div class="footer-inner">
       <div class="footer-title">해든 공인중개사사무소</div>
       <div>대표 공인중개사: 박문성 | 소재지: 대구광역시 동구 화랑로 37길 47 (명진빌딩) 104호</div>
-      <div>연락처: 010-2062-4600 | 팩스: 0508-918-4600 | 이메일: pmsung@naver.com</div>
+      <div>연락처: 010-2062-4600 | 팩스: 0508-918-4600 | 이메일: pmsung@naver.com | 홈페이지: https://haedeun114.co.kr</div>
       <div>중개사무소 등록번호: 제27140-2026-XXXXX호 (개설등록번호 발급 후 기입)</div>
       <div class="footer-links">
         <button type="button" onclick="openPrivacyModal()">개인정보처리방침</button>
@@ -1283,7 +1294,7 @@ HTML
       document.getElementById('privacyModal').classList.remove('open');
     }
 
-    /* 주차별 주간지 뷰어 엔진 (issues.json 자동 로드 + 동적 페이지 지원) */
+    /* 주차별 주간지 뷰어 엔진 (issues.json 자동 로드 + 동적 페이지 지원 + 블로그용 이미지 다운로드) */
     let totalPages = weeklyIssues[0].pages || 11;
     let currentPage = 1;
     let currentFolder = weeklyIssues[0].folder;
@@ -1316,7 +1327,7 @@ HTML
     function changeIssue(folderName) {
       const found = weeklyIssues.find((x) => x.folder === folderName);
       currentFolder = folderName;
-      totalPages = (found && found.pages) ? found.pages : 10;
+      totalPages = (found && found.pages) ? found.pages : 11;
       currentPage = 1;
       renderDots();
       goToPage(1);
@@ -1332,7 +1343,7 @@ HTML
       document.getElementById('missingFolder').textContent = currentFolder;
       img.style.display = 'block';
       fallback.style.display = 'none';
-      img.src = `weekly/${currentFolder}/${currentPage}.${imgExt}`;
+      img.src = `weekly/${currentFolder}/${currentPage}.${imgExt}?v=${Date.now()}`;
 
       const label = currentPage === 1 ? `${currentPage} / ${totalPages} 페이지 (표지)` : `${currentPage} / ${totalPages} 페이지`;
       document.getElementById('pageIndicator').textContent = label;
@@ -1343,6 +1354,26 @@ HTML
     }
 
     function changePage(step) { goToPage(currentPage + step); }
+
+    async function downloadCurrentSlide() {
+      const fileUrl = `weekly/${currentFolder}/${currentPage}.${imgExt}`;
+      const fileName = `해든주간뉴스_${currentFolder}_${String(currentPage).padStart(2, '0')}.${imgExt}`;
+      try {
+        const res = await fetch(fileUrl);
+        if (!res.ok) throw new Error('파일 없음');
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      } catch (e) {
+        alert('현재 주차의 이미지가 아직 생성 전이거나 불러올 수 없습니다.');
+      }
+    }
 
     async function initWeeklyViewer() {
       try {
@@ -1355,7 +1386,7 @@ HTML
         }
       } catch (e) {}
       currentFolder = weeklyIssues[0].folder;
-      totalPages = weeklyIssues[0].pages || 10;
+      totalPages = weeklyIssues[0].pages || 11;
       renderIssueOptions();
       renderDots();
       goToPage(1);
@@ -1363,7 +1394,7 @@ HTML
     initWeeklyViewer();
 
     function copySiteLink() {
-      const shareUrl = 'https://haedeun.netlify.app/#weekly';
+      const shareUrl = 'https://haedeun114.co.kr/#weekly';
       navigator.clipboard.writeText(shareUrl).then(() => {
         alert('주간 소식지 바로가기 링크가 복사되었습니다!\n카카오톡이나 문자창에 붙여넣기 하시면 됩니다.\n\n' + shareUrl);
       });
