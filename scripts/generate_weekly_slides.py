@@ -1,10 +1,11 @@
 import os
 import json
-import urllib.parse
+import base64
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import feedparser
 from google import genai
+from google.genai import types
 from playwright.sync_api import sync_playwright
 
 KST = timezone(timedelta(hours=9))
@@ -160,7 +161,34 @@ def generate_slide_content(articles, start_dt, end_dt, issue_label):
     if raw.startswith("```"):
         raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
     return json.loads(raw)
+raw = response.text.strip()
+    if raw.startswith("```"):
+        raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
+    return json.loads(raw)
 
+def generate_topic_image_b64(client, keyword, headline):
+    prompt = (
+        f"Clean, modern, realistic architectural and commercial real estate photography representing '{keyword}' "
+        f"({headline}), bright natural daylight, Korean urban commercial or industrial building context, "
+        f"no text, no watermark, no letters, high resolution 16:9."
+    )
+    try:
+        result = client.models.generate_images(
+            model="imagen-3.0-generate-002",
+            prompt=prompt,
+            config=types.GenerateImagesConfig(
+                number_of_images=1,
+                output_mime_type="image/jpeg",
+                aspect_ratio="16:9",
+            ),
+        )
+        for generated_image in result.generated_images:
+            img_bytes = generated_image.image.image_bytes
+            b64_str = base64.b64encode(img_bytes).decode("utf-8")
+            return f"data:image/jpeg;base64,{b64_str}"
+    except Exception as e:
+        print(f"이미지 생성 폴백 ({keyword}): {e}")
+    return ""
 
 def build_svg_chart(points, labels, highlight):
     if not points or len(points) < 6:
@@ -290,11 +318,7 @@ def render_cover_html(data, issue_badge):
 </html>"""
 
 
-def render_slide_html(item, idx, data, issue_badge):
-    kw_encoded = urllib.parse.quote(item.get("image_keyword", "commercial real estate building"))
-    # 주제별 무료 실사 사진 URL (매 슬라이드 고유 lock 파라미터로 중복 방지)
-    photo_url = f"https://loremflickr.com/880/450/{kw_encoded}?lock={idx + 100}"
-
+def render_slide_html(item, idx, data, issue_badge, photo_url):
     svg_chart = build_svg_chart(
         item.get("chart_points", []),
         item.get("chart_labels", []),
@@ -320,6 +344,8 @@ def render_slide_html(item, idx, data, issue_badge):
         </div>
         """
 
+    img_tag = f'<img src="{photo_url}" alt="news visual"/>' if photo_url else ""
+
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -331,7 +357,6 @@ def render_slide_html(item, idx, data, issue_badge):
     width: 1920px; height: 1080px; background: #F1F5F9;
     display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
   }}
-  /* 상단 네이비 헤더 */
   .header {{
     height: 112px; background: linear-gradient(90deg, #0D1B30 0%, #162B4D 100%);
     border-bottom: 5px solid #F5B82E; padding: 0 65px;
@@ -351,12 +376,10 @@ def render_slide_html(item, idx, data, issue_badge):
   .h-right {{ text-align: right; font-size: 22px; color: #E2E8F0; font-weight: 600; }}
   .h-right strong {{ color: #F5B82E; }}
 
-  /* 메인 2컬럼 그리드 */
   .main {{
     flex: 1; padding: 38px 65px 26px 65px;
     display: grid; grid-template-columns: 860px 1fr; gap: 42px;
   }}
-  /* 좌측 영역 */
   .left-col {{ display: flex; flex-direction: column; justify-content: space-between; }}
   .issue-meta {{ display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }}
   .issue-num {{ font-size: 30px; font-weight: 900; color: #0D1B30; }}
@@ -386,7 +409,6 @@ def render_slide_html(item, idx, data, issue_badge):
     padding: 6px 16px; border-radius: 8px; font-size: 18px; font-weight: 700;
   }}
 
-  /* 우측 영역 */
   .right-col {{ display: flex; flex-direction: column; justify-content: space-between; }}
   .photo-card {{
     position: relative; width: 100%; height: 420px; border-radius: 24px; overflow: hidden;
@@ -434,7 +456,6 @@ def render_slide_html(item, idx, data, issue_badge):
   .tip-text {{ font-size: 21px; font-weight: 800; color: #78350F; }}
   .tip-src {{ font-size: 17px; font-weight: 600; color: #64748B; }}
 
-  /* 하단 푸터 */
   .footer {{
     height: 62px; background: #0D1B30; color: #E2E8F0; padding: 0 65px;
     display: flex; justify-content: space-between; align-items: center; font-size: 21px; font-weight: 600;
@@ -475,7 +496,7 @@ def render_slide_html(item, idx, data, issue_badge):
 
     <div class="right-col">
       <div class="photo-card">
-        <img src="{photo_url}" alt="news visual" onerror="this.style.display='none'"/>
+        {img_tag}
         <div class="status-pill">{item.get('status_badge', '핵심')}</div>
         <div class="region-pill">📍 {item.get('region_tag', '대구·경북 전역')}</div>
       </div>
@@ -502,6 +523,7 @@ def render_slide_html(item, idx, data, issue_badge):
 def render_slides(data, folder_name, issue_badge, issue_label):
     out_dir = os.path.join(WEEKLY_ROOT, folder_name)
     os.makedirs(out_dir, exist_ok=True)
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -513,12 +535,13 @@ def render_slides(data, folder_name, issue_badge, issue_label):
 
         # 2. 본문 슬라이드 10장 (2.png ~ 11.png)
         for idx, item in enumerate(data["slides"][:10], start=2):
-            html_str = render_slide_html(item, idx, data, issue_badge)
-            try:
-                page.set_content(html_str, wait_until="networkidle", timeout=15000)
-            except Exception:
-                page.set_content(html_str, wait_until="domcontentloaded")
-            page.wait_for_timeout(400)
+            photo_url = generate_topic_image_b64(
+                client,
+                item.get("image_keyword", "modern commercial building"),
+                item.get("headline", ""),
+            )
+            html_str = render_slide_html(item, idx, data, issue_badge, photo_url)
+            page.set_content(html_str, wait_until="networkidle")
             page.screenshot(path=os.path.join(out_dir, f"{idx}.png"))
 
         browser.close()
