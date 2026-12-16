@@ -199,6 +199,32 @@ HTML
     .section-title h2 { font-size: 2rem; font-weight: 900; color: var(--navy-deep); letter-spacing: -0.5px; }
     .section-title p { color: var(--text-gray); margin-top: 10px; font-size: 1rem; }
 
+    /* 실시간 추천 매물 섹션 */
+    .listings-section { padding: 80px 20px; background: #fff; border-bottom: 1px solid #e2e8f0; }
+    .listings-container { max-width: 1180px; margin: 0 auto; }
+    .listings-header { text-align: center; margin-bottom: 32px; }
+    .listings-badge { display: inline-block; background: rgba(29, 99, 220, 0.12); color: #1d63dc; padding: 5px 14px; border-radius: 50px; font-size: 0.82rem; font-weight: 700; margin-bottom: 10px; }
+    .listings-header h2 { font-size: 2rem; font-weight: 900; color: #0b192e; margin-bottom: 8px; }
+    .listings-header p { color: #64748b; font-size: 0.96rem; }
+    .listings-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
+    .listing-filter-btn { border: 1px solid #cbd5e1; background: #fff; color: #1e293b; padding: 7px 15px; border-radius: 50px; font-size: 0.86rem; font-weight: 600; cursor: pointer; transition: 0.2s; font-family: inherit; }
+    .listing-filter-btn:hover { border-color: #1d63dc; color: #1d63dc; }
+    .listing-filter-btn.active { background: #0b192e; color: #fff; border-color: #0b192e; }
+    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; margin-top: 24px; }
+    .listing-card { background: #f8fafc; border-radius: 12px; padding: 22px; border: 1px solid #e2e8f0; box-shadow: 0 4px 14px rgba(11, 25, 46, 0.05); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform 0.2s, box-shadow 0.2s; }
+    .listing-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(11, 25, 46, 0.1); }
+    .listing-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .tag-type { background: #0b192e; color: #fff; font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 4px; }
+    .tag-deal { background: rgba(29, 99, 220, 0.12); color: #1d63dc; font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 4px; }
+    .tag-loc { background: #e2e8f0; color: #334155; font-size: 0.76rem; font-weight: 600; padding: 3px 10px; border-radius: 4px; }
+    .listing-title { font-size: 1.08rem; font-weight: 800; color: #0b192e; line-height: 1.4; margin-bottom: 6px; }
+    .listing-spec { font-size: 0.94rem; font-weight: 700; color: #1d63dc; margin-bottom: 8px; }
+    .listing-desc { font-size: 0.88rem; color: #64748b; line-height: 1.55; }
+    .listing-actions { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid #e2e8f0; }
+    .listing-btn-yt { flex: 1; text-align: center; background: #0b192e; color: #fff; font-size: 0.84rem; font-weight: 700; padding: 9px 12px; border-radius: 6px; }
+    .listing-btn-kakao { flex: 1; text-align: center; background: #fee500; color: #191919; font-size: 0.84rem; font-weight: 700; padding: 9px 12px; border-radius: 6px; }
+    .listings-empty { grid-column: 1 / -1; text-align: center; padding: 40px 20px; background: #f8fafc; border-radius: 12px; border: 1px dashed #cbd5e1; color: #64748b; font-size: 0.95rem; }
+
     /* 일일뉴스 브리핑 섹션 */
     .daily-section { padding: 80px 20px; background: #fff; border-bottom: 1px solid #e2e8f0; }
     .daily-container { max-width: 1180px; margin: 0 auto; }
@@ -266,37 +292,11 @@ HTML
     }
     .btn-share:hover { filter: brightness(0.96); }
 
-    /* 실시간 추천 매물 섹션 */
-    .listings-section { padding: 80px 20px; background: #fff; border-bottom: 1px solid #e2e8f0; }
-    .listings-container { max-width: 1180px; margin: 0 auto; }
-    .listings-header { text-align: center; margin-bottom: 32px; }
-    .listings-badge { display: inline-block; background: rgba(29, 99, 220, 0.12); color: #1d63dc; padding: 5px 14px; border-radius: 50px; font-size: 0.82rem; font-weight: 700; margin-bottom: 10px; }
-    .listings-header h2 { font-size: 2rem; font-weight: 900; color: #0b192e; margin-bottom: 8px; }
-    .listings-header p { color: #64748b; font-size: 0.96rem; }
-    .listings-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
-    .listing-filter-btn { border: 1px solid #cbd5e1; background: #fff; color: #1e293b; padding: 7px 15px; border-radius: 50px; font-size: 0.86rem; font-weight: 600; cursor: pointer; transition: 0.2s; font-family: inherit; }
-    .listing-filter-btn:hover { border-color: #1d63dc; color: #1d63dc; }
-    .listing-filter-btn.active { background: #0b192e; color: #fff; border-color: #0b192e; }
-    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; margin-top: 24px; }
-    .listing-card { background: #f8fafc; border-radius: 12px; padding: 22px; border: 1px solid #e2e8f0; box-shadow: 0 4px 14px rgba(11, 25, 46, 0.05); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform 0.2s, box-shadow 0.2s; }
-    .listing-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(11, 25, 46, 0.1); }
-    .listing-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .tag-type { background: #0b192e; color: #fff; font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 4px; }
-    .tag-deal { background: rgba(29, 99, 220, 0.12); color: #1d63dc; font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 4px; }
-    .tag-loc { background: #e2e8f0; color: #334155; font-size: 0.76rem; font-weight: 600; padding: 3px 10px; border-radius: 4px; }
-    .listing-title { font-size: 1.08rem; font-weight: 800; color: #0b192e; line-height: 1.4; margin-bottom: 6px; }
-    .listing-spec { font-size: 0.94rem; font-weight: 700; color: #1d63dc; margin-bottom: 8px; }
-    .listing-desc { font-size: 0.88rem; color: #64748b; line-height: 1.55; }
-    .listing-actions { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid #e2e8f0; }
-    .listing-btn-yt { flex: 1; text-align: center; background: #0b192e; color: #fff; font-size: 0.84rem; font-weight: 700; padding: 9px 12px; border-radius: 6px; }
-    .listing-btn-kakao { flex: 1; text-align: center; background: #fee500; color: #191919; font-size: 0.84rem; font-weight: 700; padding: 9px 12px; border-radius: 6px; }
-    .listings-empty { grid-column: 1 / -1; text-align: center; padding: 40px 20px; background: #f8fafc; border-radius: 12px; border: 1px dashed #cbd5e1; color: #64748b; font-size: 0.95rem; }
-
     /* 유튜브 채널 & 영상 라운지 섹션 */
-    .youtube-sec { background: var(--bg-light); border-bottom: 1px solid #e2e8f0; }
+    .youtube-sec { background: #fff; border-bottom: 1px solid #e2e8f0; }
     .yt-grid {
       display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px; align-items: center;
-      background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 36px;
+      background: var(--bg-light); border: 1px solid #cbd5e1; border-radius: 16px; padding: 36px;
     }
     .video-frame {
       position: relative; width: 100%; padding-bottom: 56.25%; height: 0;
@@ -641,9 +641,9 @@ HTML
       <a href="#" class="logo">해든 공인중개사사무소 <span class="logo-tag">대구·경북 총괄</span></a>
       <nav>
         <ul>
+          <li><a href="#listings">추천 매물</a></li>
           <li><a href="#daily-news">일일 브리핑</a></li>
           <li><a href="#weekly">주간 브리핑</a></li>
-          <li><a href="#listings">추천 매물</a></li>
           <li><a href="#youtube">유튜브</a></li>
           <li><a href="#specialty">4대 특화중개</a></li>
           <li><a href="#safety">자산 안전·보험</a></li>
@@ -654,9 +654,9 @@ HTML
       <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="메뉴 열기">☰</button>
     </div>
     <div class="mobile-dropdown" id="mobileDropdown">
+      <a href="#listings" onclick="toggleMobileMenu()">🏠 해든 추천 매물 안내</a>
       <a href="#daily-news" onclick="toggleMobileMenu()">☀️ 해든 일일 브리핑 (부동산·보험·건강·역사)</a>
       <a href="#weekly" onclick="toggleMobileMenu()">📰 주간 대구·경북 부동산 브리핑</a>
-      <a href="#listings" onclick="toggleMobileMenu()">🏠 해든 추천 매물 안내</a>
       <a href="#youtube" onclick="toggleMobileMenu()">▶️ 유튜브 채널 · 박씨네 보험톡</a>
       <a href="#specialty" onclick="toggleMobileMenu()">🏢 4대 특화중개 (상가·공장·재개발·경공매)</a>
       <a href="#safety" onclick="toggleMobileMenu()">🔥 건물·공장 화재보험 및 재산 안전 케어</a>
@@ -681,7 +681,7 @@ HTML
         </div>
 
         <div class="btn-group">
-          <a href="#daily-news" class="btn-primary">☀️ 오늘의 일일 브리핑</a>
+          <a href="#listings" class="btn-primary">🏠 해든 추천 매물 보기</a>
           <a href="https://open.kakao.com/o/sWvsGSXi" target="_blank" class="btn-kakao">💬 카카오톡 오픈채팅 상담</a>
           <button type="button" onclick="toggleChat(true)" class="btn-outline">🏛️ AI 권리분석 상담실</button>
         </div>
@@ -726,7 +726,40 @@ HTML
     </div>
   </div>
 
-  <!-- 해든 일일 브리핑 섹션 (주간 뉴스지 바로 앞) -->
+  <!-- 1. 해든 추천 매물 안내 섹션 -->
+  <section id="listings" class="listings-section">
+    <div class="listings-container">
+      <div class="listings-header">
+        <span class="listings-badge">LIVE PROPERTY LIST</span>
+        <h2>해든 추천 매물 안내</h2>
+        <p>권리분석과 현장 확인을 마친 대구·경북 주요 매물입니다.</p>
+      </div>
+
+      <div class="listings-filters" id="listingTypeFilters">
+        <button type="button" class="listing-filter-btn active" data-type="전체">전체</button>
+        <button type="button" class="listing-filter-btn" data-type="아파트">아파트</button>
+        <button type="button" class="listing-filter-btn" data-type="오피스텔">오피스텔</button>
+        <button type="button" class="listing-filter-btn" data-type="공장">공장</button>
+        <button type="button" class="listing-filter-btn" data-type="상가">상가</button>
+        <button type="button" class="listing-filter-btn" data-type="상가주택">상가주택</button>
+        <button type="button" class="listing-filter-btn" data-type="토지·기타">토지·기타</button>
+      </div>
+
+      <div class="listings-filters" id="listingDealFilters">
+        <button type="button" class="listing-filter-btn active" data-deal="전체">거래 전체</button>
+        <button type="button" class="listing-filter-btn" data-deal="매매">매매</button>
+        <button type="button" class="listing-filter-btn" data-deal="전세">전세</button>
+        <button type="button" class="listing-filter-btn" data-deal="월세">월세</button>
+        <button type="button" class="listing-filter-btn" data-deal="경매">경매</button>
+      </div>
+
+      <div id="listingsGrid" class="listings-grid">
+        <div class="listings-empty">매물 목록을 불러오는 중입니다...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 해든 일일 브리핑 섹션 -->
   <section id="daily-news" class="daily-section">
     <div class="daily-container">
       <div class="daily-header">
@@ -745,7 +778,7 @@ HTML
     </div>
   </section>
 
-  <!-- 주간 대구·경북 부동산 브리핑 주차별 아카이브 슬라이드 뷰어 -->
+  <!-- 3. 주간 대구·경북 부동산 브리핑 주차별 아카이브 슬라이드 뷰어 -->
   <section id="weekly" class="weekly-sec">
     <div class="container">
       <div class="section-title">
@@ -781,39 +814,6 @@ HTML
         </div>
 
         <button class="btn-share" onclick="copySiteLink()">🔗 카카오톡·문자로 주간 소식지 링크 복사해서 공유하기</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 해든 추천 매물 안내 섹션 -->
-  <section id="listings" class="listings-section">
-    <div class="listings-container">
-      <div class="listings-header">
-        <span class="listings-badge">LIVE PROPERTY LIST</span>
-        <h2>해든 추천 매물 안내</h2>
-        <p>권리분석과 현장 확인을 마친 대구·경북 주요 매물입니다.</p>
-      </div>
-
-      <div class="listings-filters" id="listingTypeFilters">
-        <button type="button" class="listing-filter-btn active" data-type="전체">전체</button>
-        <button type="button" class="listing-filter-btn" data-type="아파트">아파트</button>
-        <button type="button" class="listing-filter-btn" data-type="오피스텔">오피스텔</button>
-        <button type="button" class="listing-filter-btn" data-type="공장">공장</button>
-        <button type="button" class="listing-filter-btn" data-type="상가">상가</button>
-        <button type="button" class="listing-filter-btn" data-type="상가주택">상가주택</button>
-        <button type="button" class="listing-filter-btn" data-type="토지·기타">토지·기타</button>
-      </div>
-
-      <div class="listings-filters" id="listingDealFilters">
-        <button type="button" class="listing-filter-btn active" data-deal="전체">거래 전체</button>
-        <button type="button" class="listing-filter-btn" data-deal="매매">매매</button>
-        <button type="button" class="listing-filter-btn" data-deal="전세">전세</button>
-        <button type="button" class="listing-filter-btn" data-deal="월세">월세</button>
-        <button type="button" class="listing-filter-btn" data-deal="경매">경매</button>
-      </div>
-
-      <div id="listingsGrid" class="listings-grid">
-        <div class="listings-empty">매물 목록을 불러오는 중입니다...</div>
       </div>
     </div>
   </section>
