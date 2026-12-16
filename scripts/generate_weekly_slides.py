@@ -1,11 +1,10 @@
 import os
 import json
-import base64
+import urllib.parse
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import feedparser
 from google import genai
-from google.genai import types
 from playwright.sync_api import sync_playwright
 
 KST = timezone(timedelta(hours=9))
@@ -115,7 +114,6 @@ def generate_slide_content(articles, start_dt, end_dt, issue_label):
    - "region_tag": "대구·경북 전역" / "대구 수성·동구" / "경산·칠곡 산단" / "전국 공통" 등 10자 이내
    - "headline": 22자 이내 강렬한 2줄 요약 헤드라인
    - "subheadline": 36자 이내 핵심 수치/배경 부제목
-   - "image_keyword": 뉴스 주제와 어울리는 무료 실사 사진 검색용 영문 키워드 2~3단어 (예: "modern commercial building", "industrial factory warehouse", "apartment construction crane", "court auction gavel", "city skyline real estate")
    - "chart_title": 좌측 하단 차트 제목 (14자 이내, 예: "주간 시장 거래량 추이")
    - "chart_badge": 차트 우측 배지 (10자 이내, 예: "최근 6개월 흐름")
    - "chart_highlight": 차트 강조 수치 (8자 이내, 예: "+15.4%" 또는 "68.2%")
@@ -136,7 +134,6 @@ def generate_slide_content(articles, start_dt, end_dt, issue_label):
       "region_tag": "대구·경북 전역",
       "headline": "대구·경북 상업용 부동산 및 상가·공장 시장 회복세",
       "subheadline": "금리 완화 및 투자 심리 개선으로 거래량 및 문의 15.4% 증가",
-      "image_keyword": "modern industrial factory building",
       "chart_title": "해든 부동산 시장 동향",
       "chart_badge": "월간 거래량 추이",
       "chart_highlight": "+15.4%",
@@ -161,34 +158,45 @@ def generate_slide_content(articles, start_dt, end_dt, issue_label):
     if raw.startswith("```"):
         raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
     return json.loads(raw)
-    raw = response.text.strip()
-    if raw.startswith("```"):
-        raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
-    return json.loads(raw)
 
-def generate_topic_image_b64(client, keyword, headline):
-    prompt = (
-        f"Clean, modern, realistic architectural and commercial real estate photography representing '{keyword}' "
-        f"({headline}), bright natural daylight, Korean urban commercial or industrial building context, "
-        f"no text, no watermark, no letters, high resolution 16:9."
-    )
-    try:
-        result = client.models.generate_images(
-            model="imagen-3.0-generate-002",
-            prompt=prompt,
-            config=types.GenerateImagesConfig(
-                number_of_images=1,
-                output_mime_type="image/jpeg",
-                aspect_ratio="16:9",
-            ),
-        )
-        for generated_image in result.generated_images:
-            img_bytes = generated_image.image.image_bytes
-            b64_str = base64.b64encode(img_bytes).decode("utf-8")
-            return f"data:image/jpeg;base64,{b64_str}"
-    except Exception as e:
-        print(f"이미지 생성 폴백 ({keyword}): {e}")
-    return ""
+
+def get_slide_image_b64(slide_num):
+    themes = [
+        ("#1E3A8A", "#2563EB", "상업용 빌딩·상가 상권 분석", "M120 260V110l70-30v180H120zm90 0V70l90-30v220h-90zm110 0V130l70 25v105h-70z"),
+        ("#064E3B", "#059669", "산업단지·제조공장·물류센터", "M80 260V150l60-35v35l60-35v35l60-35v145H80zm200 0V90h45v170h-45z"),
+        ("#4C1D95", "#7C3AED", "도시정비·재개발·재건축 사업", "M140 260V95h110v165H140zm-40 0V145h30v115h-30zm160 0V125h35v135h-35zM185 50h20v45h-20z"),
+        ("#7C2D12", "#EA580C", "법원 경매·공매·권리분석 전략", "M110 245h180v20H110zm30-20h120v15H140zm45-135l65 65-20 20-65-65zm-55 55l40 40-15 15-40-40z"),
+        ("#0F172A", "#0284C7", "대구·경북 아파트·주거 시황", "M100 260V115h75v145H100zm95 0V80h85v180h-85zm105 0V135h65v125h-65z"),
+        ("#134E4A", "#0D9488", "금리·대출·부동산 금융 동향", "M95 225l65-65 45 40 85-95 20 18-105 117-45-40-45 45zm180-130h45v45h-18V113h-27z"),
+        ("#312E81", "#4F46E5", "국토부 정책·세제·청약 가이드", "M125 70h150v190H125zm30 40h90v14h-90zm0 38h90v14h-90zm0 38h60v14h-60z"),
+        ("#701A75", "#C026D3", "상권 활성화·임대 수익률 분석", "M105 245V175h38v70h-38zm55 0V140h38v105h-38zm55 0V105h38v140h-38zm55 0V70h38v175h-38z"),
+        ("#1E293B", "#475569", "교통망·역세권·인프라 개발", "M90 250l55-160h110l55 160h-32l-14-42H136l-14 42H90zm58-72h104l-20-60h-64l-20 60z"),
+        ("#0C4A6E", "#0369A1", "해든 공인중개사 주간 핵심 제언", "M200 65l105 45v70c0 62-45 112-105 128-60-16-105-66-105-128v-70l105-45z")
+    ]
+    c1, c2, label, path_d = themes[(slide_num - 1) % len(themes)]
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="{c1}"/>
+          <stop offset="100%" stop-color="{c2}"/>
+        </linearGradient>
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="880" height="420" fill="url(#bg)"/>
+      <rect width="880" height="420" fill="url(#grid)"/>
+      <circle cx="200" cy="195" r="135" fill="rgba(255,255,255,0.08)"/>
+      <g transform="translate(0, 25)">
+        <path d="{path_d}" fill="#F5B82E" opacity="0.92"/>
+      </g>
+      <text x="410" y="185" fill="#F5B82E" font-family="sans-serif" font-size="22" font-weight="800">ISSUE {slide_num:02d} · FIELD VISUAL</text>
+      <text x="410" y="232" fill="#FFFFFF" font-family="sans-serif" font-size="34" font-weight="900">{label}</text>
+      <line x1="410" y1="258" x2="780" y2="258" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+      <text x="410" y="292" fill="#E2E8F0" font-family="sans-serif" font-size="20" font-weight="600">대구·경북 상가·공장·재개발·경공매 실무 브리핑</text>
+    </svg>'''
+    return "data:image/svg+xml;utf8," + urllib.parse.quote(svg)
+
 
 def build_svg_chart(points, labels, highlight):
     if not points or len(points) < 6:
@@ -210,7 +218,6 @@ def build_svg_chart(points, labels, highlight):
         circles += f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="#F5B82E" stroke-width="3"/>'
         texts += f'<text x="{x}" y="242" fill="#94A3B8" font-size="16" font-weight="600" text-anchor="middle">{lbl}</text>'
 
-    # 우측 미니 막대 비교 (최근 3개 값 활용)
     b_vals = [max(30, int(p * 1.1)) for p in points[-3:]]
     bars_svg = ""
     bar_xs = [650, 705, 760]
@@ -523,7 +530,6 @@ def render_slide_html(item, idx, data, issue_badge, photo_url):
 def render_slides(data, folder_name, issue_badge, issue_label):
     out_dir = os.path.join(WEEKLY_ROOT, folder_name)
     os.makedirs(out_dir, exist_ok=True)
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -535,11 +541,7 @@ def render_slides(data, folder_name, issue_badge, issue_label):
 
         # 2. 본문 슬라이드 10장 (2.png ~ 11.png)
         for idx, item in enumerate(data["slides"][:10], start=2):
-            photo_url = generate_topic_image_b64(
-                client,
-                item.get("image_keyword", "modern commercial building"),
-                item.get("headline", ""),
-            )
+            photo_url = get_slide_image_b64(idx - 1)
             html_str = render_slide_html(item, idx, data, issue_badge, photo_url)
             page.set_content(html_str, wait_until="networkidle")
             page.screenshot(path=os.path.join(out_dir, f"{idx}.png"))
