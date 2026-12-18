@@ -1789,6 +1789,15 @@
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       }
 
+      function cleanDailyText(s) {
+        if (!s) return '';
+        return String(s)
+          .replace(/\(\s*출처\s*:\s*[^)]*\)/g, '') // (출처: https://... ) 통째로 제거
+          .replace(/https?:\/\/[^\s)]+/g, '')      // 괄호 밖에 남은 URL 제거
+          .replace(/\s{2,}/g, ' ')                 // 남은 이중 공백 정리
+          .trim();
+      }
+
       function renderDaily(index) {
         const grid = document.getElementById('dailyNewsGrid');
         const item = dailyItems[index];
@@ -1808,7 +1817,7 @@
               '<div class="daily-card-body">' +
                 '<span class="daily-card-tag">' + esc(c.tag) + '</span>' +
                 '<h3>' + esc(c.title) + '</h3>' +
-                '<p>' + esc(c.body || '내용을 준비 중입니다.') + '</p>' +
+                '<p>' + esc(cleanDailyText(c.body) || '내용을 준비 중입니다.') + '</p>' +
               '</div>' +
             '</article>'
           ))
