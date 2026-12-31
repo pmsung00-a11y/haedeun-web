@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>온비드 공·경매 물건 현황 | 해든공인중개사사무소</title>
+</head>
+<body style="margin:0;background:#f8fafc;">
+  <section id="haedeun-onbid-board" style="max-width:1180px;margin:0 auto;padding:24px 16px;font-family:'Pretendard',system-ui,-apple-system,sans-serif;color:#111827;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;border-bottom:2px solid #111827;padding-bottom:12px;">
+      <div>
+        <h1 style="margin:0;font-size:22px;font-weight:800;">온비드 공·경매 물건 현황</h1>
+        <p style="margin:4px 0 0;font-size:13px;color:#4b5563;">해든공인중개사사무소(등록번호 27140-2026-00044) · 동일 물건 회차 병합 대표 노출</p>
+      </div>
+      <div id="onbid-meta" style="font-size:13px;color:#374151;">불러오는 중...</div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+      <input id="onbid-search" type="search" placeholder="소재지, 물건관리번호, 공매조건번호, 용도 검색"
+        style="flex:1;min-width:240px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;">
+      <select id="onbid-region" style="padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;">
+        <option value="">전체 지역</option>
+        <option value="대구광역시">대구광역시</option>
+        <option value="경상북도">경상북도</option>
+      </select>
+      <select id="onbid-share" style="padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;">
+        <option value="">지분 전체</option>
+        <option value="N">단독(N)</option>
+        <option value="Y">지분(Y)</option>
+      </select>
+      <select id="onbid-sort" style="padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;">
+        <option value="end_asc">마감 임박순</option>
+        <option value="rounds_desc">회차 묶음 많은순</option>
+        <option value="low_asc">최저가 낮은순</option>
+      </select>
+    </div>
+
+    <div id="onbid-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;"></div>
+
+    <p style="margin-top:20px;padding:12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;font-size:12px;color:#475569;line-height:1.6;">
+      안내: 본 목록은 온비드 오픈API 수집 데이터 기준이며, 미제공 항목은 <b>미기재</b>로 표시됩니다(공고 기준 차수 <code>pbctSn</code> 미기재 포함). 실제 입찰 전 온비드 공고문·감정평가서·등기부·건축물대장·체납관리비를 반드시 대조하세요.
+    </p>
+  </section>
+
+  <script>
+  (async function () {
+    const JSON_URL = "https://raw.githubusercontent.com/pmsung00-a11y/haedeun-onbid/main/data/onbid_items.json";
+    const grid = document.getElementById("onbid-grid");
+    const meta = document.getElementById("onbid-meta");
+    const qInput = document.getElementById("onbid-search");
+    const rSelect = document.getElementById("onbid-region");
+    const sSelect = document.getElementById("onbid-share");
+    const sortSelect = document.getElementById("onbid-sort");
+
+    const esc = (s) => String(s ?? "미기재")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    const won = (v) => {
+      if (!v || v === "미기재") return `<span style="color:#9ca3af;">미기재</span>`;
+      const n = Number(String(v).replace(/,/g, ""));
+      return Number.isFinite(n) ? `${n.toLocaleString("ko-KR")}원` : esc(v);
+    };
+
+    const fmtDate = (s) => {
+      if (!s || s === "미기재") return "미기재";
+      const d = String(s).replace(/\D/g, "");
+      if (d.length >= 8) return `${d.slice(0,4)}.${d.slice(4,6)}.${d.slice(6,8)}`;
+      return esc(s);
+    };
+
+    let payload;
+    try {
+      const res = await fetch(JSON_URL, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      payload = await res.json();
+    } catch (err) {
+      meta.textContent = "데이터 불러오기 실패";
+      grid.innerHTML = `<div style="grid-column:1/-1;padding:24px;border:1px solid #fecaca;background:#fef2f2;border-radius:8px;color:#991b1b;">공·경매 JSON을 불러오지 못했습니다 (${esc(err.message)}).</div>`;
+      return;
+    }
+
+    const items = Array.isArray(payload.items) ? payload.items : [];
+
+    function render() {
+      const q = qInput.value.trim().toLowerCase();
+      const r = rSelect.value;
+      const s = sSelect.value;
+      const sort = sortSelect.value;
+
+      let filtered = items.filter((it) => {
+        if (r && it.lctnSdnm !== r) return false;
+        if (s && it.alcYn !== s) return false;
+        if (q) {
+          const blob = [
+            it.address, it.cltrMngNo, it.pbctCdtnNo, it.pbctNo,
+            it.cltrUsgMclsCtgrNm, it.cltrUsgSclsCtgrNm, it.orgNm
+          ].join(" ").toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sort === "rounds_desc") return (b.round_count || 1) - (a.round_count || 1);
+        if (sort === "low_asc") {
+          const na = Number(a.lowstBidPrcIndctCont);
+          const nb = Number(b.lowstBidPrcIndctCont);
+          return (Number.isFinite(na) ? na : 1e18) - (Number.isFinite(nb) ? nb : 1e18);
+        }
+        const da = Number(String(a.cltrBidEndDt || "").replace(/\D/g, "")) || 9e15;
+        const db = Number(String(b.cltrBidEndDt || "").replace(/\D/g, "")) || 9e15;
+        return da - db;
+      });
+
+      meta.textContent =
+        `기준 ${esc(payload.updated_at)} · 대표 ${filtered.length}/${items.length}건 (병합 ${payload.collapsed_rounds ?? 0}회차)`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;padding:24px;text-align:center;color:#6b7280;border:1px dashed #cbd5e1;border-radius:10px;">조건에 맞는 공·경매 물건이 없습니다.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((it) => {
+        const rounds = (it.round_history || []).map((h) =>
+          `<li>${esc(h.pbctNsq)}회차 · 최저가 ${won(h.lowstBidPrcIndctCont)} · 마감 ${fmtDate(h.cltrBidEndDt)} (${esc(h.pbctStatNm)})</li>`
+        ).join("");
+
+        const shareBadge = it.alcYn === "Y"
+          ? `<span style="padding:2px 7px;border-radius:999px;font-size:11px;background:#fef3c7;color:#92400e;font-weight:700;">지분(Y)</span>`
+          : `<span style="padding:2px 7px;border-radius:999px;font-size:11px;background:#ecfdf5;color:#065f46;font-weight:700;">단독(N)</span>`;
+
+        const imgHtml = (it.thnlImgUrlAdr && it.thnlImgUrlAdr !== "미기재")
+          ? `<img src="${esc(it.thnlImgUrlAdr)}" alt="${esc(it.address)}" loading="lazy" style="width:100%;height:176px;object-fit:cover;display:block;">`
+          : `<div style="height:176px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:13px;">미기재</div>`;
+
+        return `
+          <article style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;">
+            ${imgHtml}
+            <div style="padding:14px;font-size:13px;line-height:1.6;flex:1;display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                ${shareBadge}
+                <span style="font-size:12px;color:#475569;">${esc(it.pbctStatNm)} · ${it.round_count || 1}회차 묶음</span>
+              </div>
+              <div style="font-weight:700;font-size:15px;color:#0f172a;">${esc(it.address)}</div>
+              <div style="color:#334155;">관리번호 <b>${esc(it.cltrMngNo)}</b> · 조건번호 <b>${esc(it.pbctCdtnNo)}</b></div>
+              <div style="color:#475569;">공고 ${esc(it.onbidPbancNo)} / 공매 ${esc(it.pbctNo)} (${esc(it.pbctNsq)}회)</div>
+              <div style="color:#475569;">용도: ${esc(it.cltrUsgMclsCtgrNm)} · ${esc(it.cltrUsgSclsCtgrNm)}</div>
+              <div style="padding-top:4px;border-top:1px solid #f1f5f9;">
+                <div>감정가: ${won(it.apslEvlAmt)}</div>
+                <div>최저가: <b style="color:#1d4ed8;">${won(it.lowstBidPrcIndctCont)}</b> (유찰 ${esc(it.usbdNft)}회)</div>
+                <div style="font-size:12px;color:#64748b;">입찰기간: ${fmtDate(it.cltrBidBgngDt)} ~ ${fmtDate(it.cltrBidEndDt)}</div>
+              </div>
+              <details style="margin-top:auto;padding-top:6px;">
+                <summary style="cursor:pointer;font-size:12px;color:#1f2937;font-weight:600;">회차이력 보기</summary>
+                <ul style="margin:6px 0 0;padding-left:16px;font-size:12px;color:#475569;">${rounds || "<li>미기재</li>"}</ul>
+              </details>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    [qInput, rSelect, sSelect, sortSelect].forEach((el) => el.addEventListener("input", render));
+    render();
+  })();
+  </script>
+</body>
+</html>
