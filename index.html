@@ -100,8 +100,13 @@
       display: flex; align-items: center; gap: 8px; white-space: nowrap;
     }
     .logo-tag { font-size: 0.72rem; background: var(--royal-blue); color: #fff; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
-    nav ul { display: flex; list-style: none; gap: 14px; font-size: 0.86rem; font-weight: 500; white-space: nowrap; }
+    nav ul { display: flex; list-style: none; gap: 14px; font-size: 0.86rem; font-weight: 500; white-space: nowrap; align-items: center; }
     nav ul li a:hover { color: var(--blue-bright); transition: 0.2s; }
+    .nav-onbid-link {
+      background: var(--royal-blue); color: #fff !important;
+      padding: 6px 11px; border-radius: 6px; font-weight: 700;
+    }
+    .nav-onbid-link:hover { background: var(--blue-bright); }
 
     /* 모바일 햄버거 버튼 */
     .mobile-menu-btn {
@@ -241,7 +246,7 @@
     .daily-card p { font-size: 0.9rem; color: #475569; line-height: 1.65; margin: 0; }
     .daily-empty { grid-column: 1 / -1; text-align: center; padding: 36px 20px; color: #64748b; border: 1px dashed #cbd5e1; border-radius: 12px; }
 
-    /* 3. 주간지 주차별 아카이브 슬라이드 뷰어 섹션 (16:9 와이드 & 블로그 이미지 다운로드 지원) */
+    /* 3. 주간지 주차별 아카이브 슬라이드 뷰어 섹션 */
     .weekly-sec { background: var(--bg-light); border-bottom: 1px solid #e2e8f0; }
     .viewer-wrapper {
       max-width: 860px; margin: 0 auto; background: #fff; border-radius: 16px;
@@ -649,6 +654,7 @@
       <a href="#" class="logo">해든 공인중개사사무소 <span class="logo-tag">대구·경북 총괄</span></a>
       <nav>
         <ul>
+          <li><a href="./onbid.html" class="nav-onbid-link">온비드 공·경매</a></li>
           <li><a href="#listings">추천 매물</a></li>
           <li><a href="#daily-news">일일 브리핑</a></li>
           <li><a href="#weekly">주간 브리핑</a></li>
@@ -662,6 +668,7 @@
       <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="메뉴 열기">☰</button>
     </div>
     <div class="mobile-dropdown" id="mobileDropdown">
+      <a href="./onbid.html" onclick="toggleMobileMenu()">⚖️ 온비드 공·경매 물건 현황</a>
       <a href="#listings" onclick="toggleMobileMenu()">🏠 해든 추천 매물 안내</a>
       <a href="#daily-news" onclick="toggleMobileMenu()">☀️ 해든 일일 브리핑 (부동산·보험·건강·역사)</a>
       <a href="#weekly" onclick="toggleMobileMenu()">📰 주간 대구·경북 부동산 브리핑</a>
@@ -689,7 +696,8 @@
         </div>
 
         <div class="btn-group">
-          <a href="#listings" class="btn-primary">🏠 해든 추천 매물 보기</a>
+          <a href="./onbid.html" class="btn-primary">⚖️ 온비드 공·경매 현황</a>
+          <a href="#listings" class="btn-outline">🏠 해든 추천 매물 보기</a>
           <a href="https://open.kakao.com/o/sWvsGSXi" target="_blank" class="btn-kakao">💬 카카오톡 오픈채팅 상담</a>
           <button type="button" onclick="toggleChat(true)" class="btn-outline">🏛️ AI 권리분석 상담실</button>
         </div>
@@ -1042,7 +1050,7 @@
             <span class="icon">+</span>
           </button>
           <div class="faq-a">
-            공장·창고는 일반 부동산과 달리 <strong>토지이용계획상 업종별 공장등록 가능 여부</strong>, 인입 전력 용량(kW), 상하수도 및 오폐수 처리 기준, 대형 트레일러 진출입 도로 폭이 핵심입니다. 특히 공장저당권이 설정된 경우 등기 외 기계기구 목록 일치 여부까지 정밀 대조해 드립니다.
+            공장·창고는 일반 부동산과 달리 <strong>토지이용계획확인원상 업종별 공장등록 가능 여부</strong>, 인입 전력 용량(kW), 상하수도 및 오폐수 처리 기준, 대형 트레일러 진출입 도로 폭이 핵심입니다. 특히 공장저당권이 설정된 경우 등기 외 기계기구 목록 일치 여부까지 정밀 대조해 드립니다.
           </div>
         </div>
 
@@ -1124,6 +1132,7 @@
       <div>연락처: 010-2062-4600 | 팩스: 0508-918-4600 | 이메일: pmsung@naver.com | 홈페이지: https://haedeun114.co.kr</div>
       <div>중개사무소 등록번호: 제27140-2026-00044호</div>
       <div class="footer-links">
+        <a href="./onbid.html">온비드 공·경매 현황</a>
         <button type="button" onclick="openPrivacyModal()">개인정보처리방침</button>
         <a href="https://open.kakao.com/o/sWvsGSXi" target="_blank">카카오톡 오픈채팅 상담</a>
         <a href="https://www.youtube.com/@박씨네보험톡" target="_blank">유튜브 박씨네 보험톡</a>
@@ -1248,18 +1257,12 @@
   </div>
 
   <script>
-    /* =====================================================================
-       ★ [1. 주차별 주간 소식지 아카이브 설정 구역]
-       ===================================================================== */
     let weeklyIssues = [
       { folder: '2026-12-3w', label: '2026년 12월 3주호 (부동산 & 경매 Top 10 · 11P)', pages: 11 },
       { folder: '2026-11-4w', label: '2026년 11월 4주호 (최신 부동산 뉴스 · 10P)', pages: 10 },
       { folder: '2026-11-3w', label: '2026년 11월 3주호 (부동산 주간 뉴스 · 10P)', pages: 10 }
     ];
 
-    /* =====================================================================
-       ★ [2. 유튜브 영상 & 채널 설정 구역]
-       ===================================================================== */
     const youtubeVideoId = '';
     const youtubeChannelUrl = 'https://www.youtube.com/@박씨네보험톡';
 
@@ -1294,7 +1297,6 @@
       document.getElementById('privacyModal').classList.remove('open');
     }
 
-    /* 주차별 주간지 뷰어 엔진 (issues.json 자동 로드 + 동적 페이지 지원 + 블로그용 이미지 다운로드) */
     let totalPages = weeklyIssues[0].pages || 11;
     let currentPage = 1;
     let currentFolder = weeklyIssues[0].folder;
@@ -1400,7 +1402,6 @@
       });
     }
 
-    /* 4대 특화 분야 상세 체크리스트 팝업 데이터 */
     const modalData = {
       commercial: {
         title: '상가 · 상가주택 정밀 권리분석 체크리스트',
@@ -1462,7 +1463,6 @@
       document.getElementById('detailModal').classList.remove('open');
     }
 
-    /* AI 전문가 상담 챗봇 엔진 */
     let chatInitialized = false;
     const chatBody = document.getElementById('chatBody');
 
@@ -1655,7 +1655,6 @@
       }, 300);
     }
 
-    /* 해든 추천 매물 자동 연동 엔진 (구글 시트: 발행대장) */
     (function () {
       const SHEET_ID = '1ORuvJMZtMOo4iPG1HGU4YdPPYLW4jBJvVUgEyGDg9n4';
       const GVIZ_URL =
@@ -1768,7 +1767,6 @@
       loadListingsFromSheet();
     })();
 
-    /* 해든 일일 브리핑 자동 연동 엔진 (구글 시트: 일일뉴스) */
     (function () {
       const SHEET_ID = '1ORuvJMZtMOo4iPG1HGU4YdPPYLW4jBJvVUgEyGDg9n4';
       const GVIZ_URL =
@@ -1792,9 +1790,9 @@
       function cleanDailyText(s) {
         if (!s) return '';
         return String(s)
-          .replace(/\(\s*출처\s*:\s*[^)]*\)/g, '') // (출처: https://... ) 통째로 제거
-          .replace(/https?:\/\/[^\s)]+/g, '')      // 괄호 밖에 남은 URL 제거
-          .replace(/\s{2,}/g, ' ')                 // 남은 이중 공백 정리
+          .replace(/\(\s*출처\s*:\s*[^)]*\)/g, '')
+          .replace(/https?:\/\/[^\s)]+/g, '')
+          .replace(/\s{2,}/g, ' ')
           .trim();
       }
 
